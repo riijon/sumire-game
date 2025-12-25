@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>スミレゲーム - マリオ風プラットフォーマー</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div id="characterSelect" class="character-select">
+            <h2>キャラクターをカスタマイズ</h2>
+            <div class="customize-container">
+                <div class="customize-left">
+                    <div class="customize-tabs">
+                <button class="tab-btn active" data-tab="color">色</button>
+                <button class="tab-btn" data-tab="shoes">靴</button>
+                <button class="tab-btn" data-tab="clothes">服</button>
+                <button class="tab-btn" data-tab="accessory">アクセサリー</button>
+                <button class="tab-btn" data-tab="background">背景</button>
+            </div>
+            <div class="tab-content">
+                <div id="colorTab" class="tab-panel active">
+                    <div class="character-buttons">
+                        <button class="character-btn" data-part="color" data-value="pink">
+                            <div class="character-preview" style="background: #FFB6C1;"></div>
+                            <span>ピンク</span>
+                        </button>
+                        <button class="character-btn" data-part="color" data-value="blue">
+                            <div class="character-preview" style="background: #87CEEB;"></div>
+                            <span>ブルー</span>
+                        </button>
+                        <button class="character-btn" data-part="color" data-value="green">
+                            <div class="character-preview" style="background: #98D8C8;"></div>
+                            <span>グリーン</span>
+                        </button>
+                        <button class="character-btn" data-part="color" data-value="yellow">
+                            <div class="character-preview" style="background: #FFD700;"></div>
+                            <span>イエロー</span>
+                        </button>
+                        <button class="character-btn" data-part="color" data-value="purple">
+                            <div class="character-preview" style="background: #DDA0DD;"></div>
+                            <span>パープル</span>
+                        </button>
+                        <button class="character-btn" data-part="color" data-value="orange">
+                            <div class="character-preview" style="background: #FFA07A;"></div>
+                            <span>オレンジ</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="shoesTab" class="tab-panel">
+                    <div class="character-buttons">
+                        <button class="character-btn" data-part="shoes" data-value="none">
+                            <div class="character-preview shoes-preview" style="background: transparent; border: 2px solid #fff;"></div>
+                            <span>なし</span>
+                        </button>
+                        <button class="character-btn" data-part="shoes" data-value="sneakers">
+                            <div class="character-preview shoes-preview" style="background: #FFFFFF; border: 2px solid #333;"></div>
+                            <span>スニーカー</span>
+                        </button>
+                        <button class="character-btn" data-part="shoes" data-value="boots">
+                            <div class="character-preview shoes-preview" style="background: #8B4513; border: 2px solid #654321;"></div>
+                            <span>ブーツ</span>
+                        </button>
+                        <button class="character-btn" data-part="shoes" data-value="sandals">
+                            <div class="character-preview shoes-preview" style="background: #FFD700; border: 2px solid #FFA500;"></div>
+                            <span>サンダル</span>
+                        </button>
+                        <button class="character-btn" data-part="shoes" data-value="highheels">
+                            <div class="character-preview shoes-preview" style="background: #FF1493; border: 2px solid #DC143C;"></div>
+                            <span>ハイヒール</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="clothesTab" class="tab-panel">
+                    <div class="character-buttons">
+                        <button class="character-btn" data-part="clothes" data-value="none">
+                            <div class="character-preview clothes-preview" style="background: transparent; border: 2px solid #fff;"></div>
+                            <span>なし</span>
+                        </button>
+                        <button class="character-btn" data-part="clothes" data-value="tshirt">
+                            <div class="character-preview clothes-preview" style="background: #4169E1; border: 2px solid #0000CD;"></div>
+                            <span>Tシャツ</span>
+                        </button>
+                        <button class="character-btn" data-part="clothes" data-value="dress">
+                            <div class="character-preview clothes-preview" style="background: #FF69B4; border: 2px solid #FF1493;"></div>
+                            <span>ドレス</span>
+                        </button>
+                        <button class="character-btn" data-part="clothes" data-value="jacket">
+                            <div class="character-preview clothes-preview" style="background: #2F4F4F; border: 2px solid #000;"></div>
+                            <span>ジャケット</span>
+                        </button>
+                        <button class="character-btn" data-part="clothes" data-value="cape">
+                            <div class="character-preview clothes-preview" style="background: #8B0000; border: 2px solid #DC143C;"></div>
+                            <span>マント</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="accessoryTab" class="tab-panel">
+                    <div class="character-buttons">
+                        <button class="character-btn" data-part="accessory" data-value="none">
+                            <div class="character-preview accessory-preview" style="background: transparent; border: 2px solid #fff;"></div>
+                            <span>なし</span>
+                        </button>
+                        <button class="character-btn" data-part="accessory" data-value="hat">
+                            <div class="character-preview accessory-preview" style="background: #FFD700; border: 2px solid #FFA500;"></div>
+                            <span>帽子</span>
+                        </button>
+                        <button class="character-btn" data-part="accessory" data-value="crown">
+                            <div class="character-preview accessory-preview" style="background: #FFD700; border: 2px solid #FFA500; border-radius: 0;"></div>
+                            <span>王冠</span>
+                        </button>
+                        <button class="character-btn" data-part="accessory" data-value="bow">
+                            <div class="character-preview accessory-preview" style="background: #FF69B4; border: 2px solid #FF1493;"></div>
+                            <span>リボン</span>
+                        </button>
+                        <button class="character-btn" data-part="accessory" data-value="glasses">
+                            <div class="character-preview accessory-preview" style="background: #000; border: 2px solid #333;"></div>
+                            <span>メガネ</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="backgroundTab" class="tab-panel">
+                    <div class="character-buttons">
+                        <button class="character-btn" data-part="background" data-value="sky">
+                            <div class="character-preview background-preview" style="background: linear-gradient(to bottom, #87CEEB 0%, #98D8C8 100%);"></div>
+                            <span>空</span>
+                        </button>
+                        <button class="character-btn" data-part="background" data-value="sunset">
+                            <div class="character-preview background-preview" style="background: linear-gradient(to bottom, #FF6B6B 0%, #FFD93D 100%);"></div>
+                            <span>夕焼け</span>
+                        </button>
+                        <button class="character-btn" data-part="background" data-value="ocean">
+                            <div class="character-preview background-preview" style="background: linear-gradient(to bottom, #4ECDC4 0%, #44A3A7 100%);"></div>
+                            <span>海</span>
+                        </button>
+                        <button class="character-btn" data-part="background" data-value="forest">
+                            <div class="character-preview background-preview" style="background: linear-gradient(to bottom, #98D8C8 0%, #7BC8A8 100%);"></div>
+                            <span>森</span>
+                        </button>
+                        <button class="character-btn" data-part="background" data-value="purple">
+                            <div class="character-preview background-preview" style="background: linear-gradient(to bottom, #DDA0DD 0%, #BA55D3 100%);"></div>
+                            <span>パープル</span>
+                        </button>
+                        <button class="character-btn" data-part="background" data-value="night">
+                            <div class="character-preview background-preview" style="background: linear-gradient(to bottom, #2C3E50 0%, #34495E 100%);"></div>
+                            <span>夜</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+                    <button id="startGameBtn" class="start-btn">ゲーム開始</button>
+                </div>
+                <div class="customize-right">
+                    <h3>プレビュー</h3>
+                    <canvas id="characterPreview" width="200" height="200"></canvas>
+                    <div class="name-input-section">
+                        <label for="characterName" class="name-label">キャラクター名</label>
+                        <input type="text" id="characterName" class="name-input" placeholder="2文字以上20文字以下" maxlength="20" value="スミレ">
+                        <div id="nameError" class="name-error hidden"></div>
+                        <div id="nameLength" class="name-length">0 / 20文字</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="levelSelect" class="level-select hidden">
+            <h2>レベルを選択してください</h2>
+            <div class="coin-info">
+                <h3>コインの種類</h3>
+                <div class="coin-list">
+                    <div class="coin-item">
+                        <div class="coin-preview gold-coin"></div>
+                        <div class="coin-details">
+                            <span class="coin-name">金コイン</span>
+                            <span class="coin-value">50ポイント</span>
+                        </div>
+                    </div>
+                    <div class="coin-item">
+                        <div class="coin-preview silver-coin"></div>
+                        <div class="coin-details">
+                            <span class="coin-name">銀コイン</span>
+                            <span class="coin-value">30ポイント</span>
+                        </div>
+                    </div>
+                    <div class="coin-item">
+                        <div class="coin-preview bronze-coin"></div>
+                        <div class="coin-details">
+                            <span class="coin-name">銅コイン</span>
+                            <span class="coin-value">20ポイント</span>
+                        </div>
+                    </div>
+                    <div class="coin-item">
+                        <div class="coin-preview diamond-coin"></div>
+                        <div class="coin-details">
+                            <span class="coin-name">ダイヤモンドコイン</span>
+                            <span class="coin-value">100ポイント</span>
+                        </div>
+                    </div>
+                    <div class="coin-item">
+                        <div class="coin-preview rare-coin"></div>
+                        <div class="coin-details">
+                            <span class="coin-name">レアコイン</span>
+                            <span class="coin-value">150ポイント</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="game-info">
+                <div class="info-section">
+                    <h3>トランポリン</h3>
+                    <div class="info-item">
+                        <div class="trampoline-preview"></div>
+                        <div class="info-details">
+                            <span class="info-name">トランポリン</span>
+                            <span class="info-description">上に乗ると高く跳ねます！高い場所への移動に便利です</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-section">
+                    <h3>金色のブロック</h3>
+                    <div class="info-item">
+                        <div class="sparkle-block-preview"></div>
+                        <div class="info-details">
+                            <span class="info-name">キラキラブロック</span>
+                            <span class="info-description">下から当たると星型のアイテムが出ます（200ポイント）</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-section">
+                    <h3>アイテム</h3>
+                    <div class="info-item">
+                        <div class="item-preview"></div>
+                        <div class="info-details">
+                            <span class="info-name">星型アイテム</span>
+                            <span class="info-description">キラキラブロックから出る高得点アイテム（200ポイント）</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-section">
+                    <h3>敵について</h3>
+                    <div class="info-item">
+                        <div class="enemy-preview enemy-small"></div>
+                        <div class="info-details">
+                            <span class="info-name">小さな猫</span>
+                            <span class="info-description">上から踏むと倒せます（100ポイント）。横から触れるとダメージを受けます</span>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="enemy-preview enemy-big"></div>
+                        <div class="info-details">
+                            <span class="info-name">大きな猫</span>
+                            <span class="info-description">触れるとダメージを受けます。倒せないので避けましょう</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="level-buttons">
+                <button class="level-btn" data-level="easy">かんたん</button>
+                <button class="level-btn" data-level="normal">ふつう</button>
+                <button class="level-btn" data-level="hard">むずかしい</button>
+            </div>
+            <button id="backToCharacterBtn" class="back-btn">キャラクター選択に戻る</button>
+        </div>
+        <div class="ui hidden">
+            <div class="player-name">プレイヤー: <span id="playerName">スミレ</span></div>
+            <div class="score">スコア: <span id="score">0</span></div>
+            <div class="player-level">レベル: <span id="playerLevel">1</span></div>
+            <div class="stage">ステージ: <span id="stage">1</span></div>
+            <div class="lives">残機: <span id="lives">3</span></div>
+        </div>
+        <canvas id="gameCanvas" class="hidden"></canvas>
+        <div class="controls hidden">
+            <p class="desktop-controls">操作方法: ← → で移動、スペースでジャンプ</p>
+        </div>
+        <!-- タッチコントローラー（スマホ用） -->
+        <div id="touchControls" class="touch-controls hidden">
+            <div class="touch-left">
+                <button id="btnLeft" class="touch-btn touch-arrow">◀</button>
+                <button id="btnRight" class="touch-btn touch-arrow">▶</button>
+            </div>
+            <div class="touch-right">
+                <button id="btnJump" class="touch-btn touch-jump">JUMP</button>
+            </div>
+        </div>
+        <div id="gameOver" class="game-over hidden">
+            <h2>ゲームオーバー</h2>
+            <p>最終スコア: <span id="finalScore">0</span></p>
+            <p>プレイヤーレベル: <span id="finalLevel" class="level-display">1</span></p>
+            <div class="game-over-buttons">
+                <button id="nextStageBtn" class="hidden" onclick="nextStage()">次のステージへ</button>
+                <button id="restartBtn" onclick="location.reload()">もう一度プレイ</button>
+                <button id="backToSelectBtn" onclick="backToCharacterSelect()">キャラクター選択に戻る</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
+
